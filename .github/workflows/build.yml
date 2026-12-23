@@ -1,0 +1,88 @@
+name: build-apk
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 与本机历史 debug 签名一致的证书 SHA-256（升级可直接覆盖安装）
+      SIGN_SHA256: bf901e853551613bff4298efecd9c493ce31a20af2b22227dd7d87868dd0e006
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+
+      - name: Install SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Restore fixed signing key
+        run: |
+          mkdir -p ~/.android
+          base64 -d signing/debug.keystore.b64 > ~/.android/debug.keystore
+          chmod 600 ~/.android/debug.keystore
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Assemble debug APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Verify signed with fixed key
+        run: |
+          apk=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$apk" | tee /tmp/certs.txt
+          got=$(grep -m1 'certificate SHA-256 digest' /tmp/certs.txt | awk '{print $NF}')
+          echo "签名 SHA-256: $got"
+          if [ "$got" != "$SIGN_SHA256" ]; then
+            echo "::error::签名指纹不一致，期望 $SIGN_SHA256，实际 $got"
+            exit 1
+          fi
+
+      - name: Report size
+        run: |
+          apk=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          size=$(stat -c%s "$apk")
+          kb=$(( size / 1024 ))
+          echo "APK: $apk"
+          echo "APK size: ${kb} KB (${size} bytes)"
+          {
+            echo "### 构建产物"
+            echo ""
+            echo "- 文件：\`$(basename "$apk")\`"
+            echo "- 体积：**${kb} KB**（${size} 字节）"
+            echo "- 签名 SHA-256：\`$SIGN_SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZhihuAdSkipper-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/debug/*.apk
