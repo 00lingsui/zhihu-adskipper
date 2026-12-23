@@ -42,6 +42,14 @@ jobs:
           base64 -d signing/debug.keystore.b64 > ~/.android/debug.keystore
           chmod 600 ~/.android/debug.keystore
 
+      - name: Debug keystore
+        run: |
+          echo "HOME=$HOME"
+          java -XshowSettings:properties -version 2>&1 | grep -E 'user.home|user.name' || true
+          ls -la ~/.android
+          sha256sum ~/.android/debug.keystore || true
+          keytool -list -keystore ~/.android/debug.keystore -storepass android 2>&1 | head -8 || true
+
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -49,6 +57,13 @@ jobs:
 
       - name: Assemble debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Debug keystore after build
+        if: always()
+        run: |
+          ls -la ~/.android
+          sha256sum ~/.android/debug.keystore || true
+          find /home/runner /root -maxdepth 4 -name 'debug.keystore' 2>/dev/null || true
 
       - name: Verify signed with fixed key
         run: |
