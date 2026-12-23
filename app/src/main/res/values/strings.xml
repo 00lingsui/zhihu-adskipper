@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">知乎广告跳过</string>
+    <string name="module_description">自动跳过知乎开屏 / 后台热启动广告</string>
+    <string name="subtitle">libxposed API 102 · 仅作用于知乎进程</string>
+
+    <!-- 状态卡片 -->
+    <string name="section_status">运行状态</string>
+    <string name="status_ok">环境就绪</string>
+    <string name="status_warn">待完善</string>
+    <string name="status_zhihu_installed">知乎：已安装 v%1$s</string>
+    <string name="status_zhihu_missing">知乎：未安装，模块没有作用对象</string>
+    <string name="status_manager_installed">框架：LSPosed 已安装 v%1$s</string>
+    <string name="status_manager_missing">框架：未检测到 LSPosed 管理器</string>
+    <string name="status_module">模块：v%1$s · 作用域 com.zhihu.android（已锁定）</string>
+    <string name="status_confirm">生效确认：打开知乎时弹出「已加载」Toast 即代表模块正在工作</string>
+
+    <!-- 快捷操作 -->
+    <string name="action_force_stop">强杀知乎</string>
+    <string name="action_open_manager">打开框架</string>
+    <string name="action_copy">复制诊断</string>
+    <string name="action_hint">改动开关后点「强杀知乎」再重新打开即可生效，不必去系统设置里手动清理。「复制诊断」会把版本、开关和设备信息一起复制，反馈问题时直接粘贴。</string>
+
+    <string name="section_skip">广告跳过</string>
+    <string name="opt_skip_splash">自动点击「跳过」</string>
+    <string name="opt_skip_splash_desc">轮询所有窗口的视图树，找到右上/右下的「跳过」控件并点击；按钮不可点时自动改派合成轻点。热启动叠加式广告主要靠它。</string>
+
+    <string name="opt_kill_ad_activity">拦截独立广告 Activity</string>
+    <string name="opt_kill_ad_activity_desc">当知乎打开一个类名含 Ad / SplashAd / Interstitial 的独立广告页时，直接 finish 掉。</string>
+
+    <string name="opt_blind_tap">右上角盲点兜底</string>
+    <string name="opt_blind_tap_desc">启动后 10 秒内，若检测到广告层但找不到「跳过」控件（部分广告按钮是自绘的或干脆是张图片），自动轻点右上角。极端情况下可能误触搜索图标。</string>
+
+    <string name="section_experiment">实验选项</string>
+    <string name="opt_block_ad_sdk">屏蔽第三方广告 SDK 初始化</string>
+    <string name="opt_block_ad_sdk_desc">尝试拦截穿山甲 / 优量汇 / 快手 / Mintegral 的初始化调用，让广告请求直接失败。SDK 版本变化后可能失效，默认关闭。</string>
+
+    <string name="opt_toast">加载 / 跳过提示</string>
+    <string name="opt_toast_desc">模块加载进知乎、自动跳过广告时弹出 Toast。自检用：打开知乎没弹出「已加载」，就说明模块根本没生效。</string>
+
+    <string name="opt_log">输出调试日志</string>
+    <string name="opt_log_desc">在 LSPosed 日志中输出命中的 Activity 类名和点击结果，排查问题时可打开。</string>
+
+    <string name="section_ui">界面风格</string>
+    <string name="opt_dark_theme">深色主题</string>
+    <string name="opt_dark_theme_desc">关闭为浅色（纸白），开启为深色（墨黑）。切换后立即生效。</string>
+
+    <!-- 提示语 -->
+    <string name="toast_force_stop_done">已强杀知乎，重新打开即可生效</string>
+    <string name="toast_force_stop_failed">强杀失败：%1$s</string>
+    <string name="toast_manager_missing">未检测到 LSPosed 管理器</string>
+    <string name="toast_copied">诊断信息已复制，反馈时直接粘贴</string>
+    <string name="toast_zhihu_missing">未安装知乎</string>
+</resources>

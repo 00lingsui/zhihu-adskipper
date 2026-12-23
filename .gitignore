@@ -1,0 +1,20 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.hprof
+
+# 本地构建工具链（JDK / Android SDK / Gradle），体积大且机器相关
+/.toolchain/
+
+# --- 盘点整理追加（2026-12-23） ---
+*.apk
+*.log
+.workbuddy/
+app/build/

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      自定义主题属性，用于在同一份布局里切换深浅两套配色。
+      布局中用 ?attr/xxx 引用，setTheme() 切到不同主题时自动换色，
+      不需要 values-night，也不依赖 AppCompat 的 DayNight 机制。
+    -->
+    <attr name="pageBackground" format="color" />
+    <attr name="textPrimary" format="color" />
+    <attr name="textSecondary" format="color" />
+    <attr name="textHint" format="color" />
+    <attr name="dividerColor" format="color" />
+    <attr name="accentColor" format="color" />
+    <attr name="cardBackground" format="color" />
+    <attr name="statusOk" format="color" />
+    <attr name="statusWarn" format="color" />
+</resources>

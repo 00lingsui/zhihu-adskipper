@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  卡片背景：圆角矩形，颜色取自主题属性 cardBackground。
+  在 drawable 里引用 ?attr/ 是 framework 的标准做法，
+  LayoutInflater 会用 Activity 的主题解析它，所以深浅两个主题会自动换色。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/cardBackground" />
+    <corners android:radius="14dp" />
+</shape>
